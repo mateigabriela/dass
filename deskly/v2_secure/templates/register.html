@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+
+<div style="max-width:420px;margin:40px auto;">
+
+    <div style="text-align:center;margin-bottom:28px;">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#059669,#047857);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+            </svg>
+        </div>
+        <h1 style="font-size:22px;font-weight:700;margin-bottom:4px;">Creare cont</h1>
+        <p class="text-muted text-sm">Inregistreaza-te in platforma Deskly</p>
+    </div>
+
+    <div class="card">
+        <form method="POST">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required placeholder="utilizator@exemplu.ro" autofocus>
+            </div>
+            <div class="form-group">
+                <label>Parola</label>
+                <input type="password" name="password" required placeholder="••••••••">
+                <p class="field-hint">Min. 8 caractere, litera mare, litera mica, cifra, caracter special (!@#$ etc.)</p>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:6px;">
+                Creeaza cont
+            </button>
+        </form>
+
+        <div class="divider"></div>
+
+        <p class="text-center text-sm text-muted">
+            Ai deja cont?
+            <a href="{{ url_for('login') }}" style="color:#059669;text-decoration:none;font-weight:500;">Autentifica-te</a>
+        </p>
+    </div>
+
+    <div class="notice notice-ok mt16">
+        <strong>Securizat (v2):</strong> Parola validata la inregistrare. Stocata ca hash bcrypt.
+    </div>
+
+</div>
+{% endblock %}

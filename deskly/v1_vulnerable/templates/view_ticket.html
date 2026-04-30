@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+
+<div style="max-width:680px;margin:0 auto;">
+    <div class="page-header">
+        <div>
+            <h1>Ticket #{{ ticket.id }}</h1>
+            <p class="text-muted">Creat la {{ ticket.created_at[:10] }} &middot; Owner ID: {{ ticket.owner_id }}</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Inapoi</a>
+    </div>
+
+    <div class="card">
+        <div style="display:flex;gap:10px;margin-bottom:20px;">
+            <span class="badge badge-{{ ticket.severity.lower() }}">{{ ticket.severity }}</span>
+            <span class="badge badge-{{ ticket.status.lower() }}">{{ ticket.status }}</span>
+        </div>
+
+        <h2 style="font-size:18px;margin-bottom:12px;">{{ ticket.title }}</h2>
+        <div class="divider"></div>
+        <div style="line-height:1.7;color:#334155;">{{ ticket.description | safe }}</div>
+    </div>
+
+    <div class="notice notice-warn">
+        <strong>Vulnerabilitate IDOR:</strong> Nu se verifica daca ticket-ul apartine utilizatorului curent. Oricine poate accesa orice ticket modificand ID-ul din URL.
+    </div>
+</div>
+{% endblock %}

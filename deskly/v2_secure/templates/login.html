@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+
+<div style="max-width:420px;margin:40px auto;">
+
+    <div style="text-align:center;margin-bottom:28px;">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#059669,#047857);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/>
+            </svg>
+        </div>
+        <h1 style="font-size:22px;font-weight:700;margin-bottom:4px;">Autentificare</h1>
+        <p class="text-muted text-sm">Introdu credentialele pentru a accesa Deskly</p>
+    </div>
+
+    <div class="card">
+        <form method="POST" autocomplete="off">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required placeholder="utilizator@exemplu.ro" autofocus>
+            </div>
+            <div class="form-group">
+                <label>Parola</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:6px;">
+                Autentificare
+            </button>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="text-center text-sm text-muted">
+            <a href="{{ url_for('forgot_password') }}" style="color:#059669;text-decoration:none;font-weight:500;">Ai uitat parola?</a>
+            &nbsp;&middot;&nbsp;
+            <a href="{{ url_for('register') }}" style="color:#059669;text-decoration:none;font-weight:500;">Creeaza cont</a>
+        </div>
+    </div>
+
+    <div class="notice notice-ok mt16">
+        <strong>Securizat (v2):</strong> Mesaj generic uniform, rate limiting 10/min, blocare cont dupa 5 incercari esuate.
+    </div>
+
+</div>
+{% endblock %}

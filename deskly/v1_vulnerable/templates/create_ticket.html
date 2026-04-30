@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Ticket nou{% endblock %}
+{% block content %}
+
+<div style="max-width:620px;margin:0 auto;">
+    <div class="page-header">
+        <div>
+            <h1>Ticket nou</h1>
+            <p class="text-muted">Raporteaza o problema sau o cerere</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Inapoi</a>
+    </div>
+
+    <div class="card">
+        <form method="POST">
+            <div class="form-group">
+                <label>Titlu</label>
+                <input type="text" name="title" required placeholder="Descriere scurta a problemei">
+            </div>
+            <div class="form-group">
+                <label>Descriere</label>
+                <textarea name="description" required placeholder="Detalii complete..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Severitate</label>
+                <select name="severity">
+                    <option value="LOW">LOW — Impact redus</option>
+                    <option value="MED">MED — Impact moderat</option>
+                    <option value="HIGH">HIGH — Impact major</option>
+                </select>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:6px;">
+                <button type="submit" class="btn btn-primary">Salveaza ticket</button>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Anuleaza</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
